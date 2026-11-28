@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Mantém uma Release no GitHub para cada versão do CHANGELOG.md.
 
+- As notas são bilíngues: inglês (CHANGELOG.md) primeiro e, logo abaixo, português
+  (CHANGELOG.pt-BR.md) num bloco "🇧🇷 Ler em português" que abre com um clique.
+  Se a versão ainda não estiver num dos dois arquivos, a release sai só com o outro.
+
 - Versões com "-beta" viram pré-release (🧪 Beta); as demais viram patch (🩹 Patch).
 - A tag de cada versão aponta para o commit daquela versão:
   1. o commit indicado em "<!-- commit: abc1234 -->" logo abaixo do título, se houver;
@@ -27,10 +31,13 @@ COMMIT = re.compile(r"^<!-- commit: (?P<sha>[0-9a-f]{7,40}) -->\s*$")
 DRY_RUN = "--dry-run" in sys.argv
 
 
-def parse_changelog():
-    """Devolve as versões da mais antiga para a mais nova."""
+def parse_changelog(name):
+    """Devolve as versões de um CHANGELOG, da mais antiga para a mais nova."""
+    path = ROOT / name
+    if not path.exists():
+        return []
     versions, current = [], None
-    for line in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         heading = HEADING.match(line)
         if heading:
             current = {"version": heading["version"], "date": date.fromisoformat(heading["date"]),
@@ -45,6 +52,29 @@ def parse_changelog():
         else:
             current["body"].append(line)
     return list(reversed(versions))
+
+
+def load_versions():
+    """Junta as versões em inglês e em português, da mais antiga para a mais nova."""
+    english = {e["version"]: e for e in parse_changelog("CHANGELOG.md")}
+    portuguese = {e["version"]: e for e in parse_changelog("CHANGELOG.pt-BR.md")}
+    merged = {}
+    for version in english.keys() | portuguese.keys():
+        en, pt = english.get(version), portuguese.get(version)
+        base = en or pt
+        merged[version] = {
+            "version": version, "date": base["date"],
+            "commit": (en and en["commit"]) or (pt and pt["commit"]),
+            "en": en and en["body"], "pt": pt and pt["body"],
+        }
+    return sorted(merged.values(), key=lambda e: (e["date"], semver_key(e["version"])))
+
+
+def semver_key(version):
+    core, _, pre = version.partition("-")
+    numbers = tuple(int(n) for n in core.split("."))
+    # Sem sufixo (patch) vem depois da beta da mesma versão.
+    return numbers, (0, pre) if pre else (1, "")
 
 
 def run(*args, check=True, capture=True):
@@ -75,24 +105,44 @@ def version_commit(entry, head):
     return added[0] if added else head
 
 
+def body_text(lines):
+    return "\n".join(lines).strip().splitlines()
+
+
 def notes(entry, previous):
     beta = "-beta" in entry["version"]
-    kind = "🧪 **Versão beta**: funções novas, ainda em teste" if beta \
+    kind_en = "🧪 **Beta release**: new features, still being tested" if beta \
+        else "🩹 **Patch**: fixes and tweaks, no new features"
+    kind_pt = "🧪 **Versão beta**: funções novas, ainda em teste" if beta \
         else "🩹 **Patch**: correções e ajustes, sem função nova"
-    lines = [f"> {kind} · lançada em **{entry['date']:%d/%m/%Y}**", ""]
-    lines += "\n".join(entry["body"]).strip().splitlines()
+    english = [f"> {kind_en} · released on **{entry['date']:%Y-%m-%d}**", ""]
+    english += body_text(entry["en"] or [])
+    portuguese = [f"> {kind_pt} · lançada em **{entry['date']:%d/%m/%Y}**", ""]
+    portuguese += body_text(entry["pt"] or [])
+
+    if entry["en"] is not None and entry["pt"] is not None:
+        lines = english + ["", "<details>",
+                           "<summary><b>🇧🇷 Ler em português</b></summary>", "<br>", ""]
+        lines += portuguese + ["", "</details>"]
+    elif entry["en"] is not None:
+        lines = english
+    else:
+        lines = portuguese
+
     lines += ["", "---", ""]
     if previous:
-        lines.append(f"🔍 **Mudanças no código:** [{previous} → v{entry['version']}]"
+        lines.append(f"🔍 **Code changes · Mudanças no código:** [{previous} → v{entry['version']}]"
                      f"({REPO_URL}/compare/{previous}...v{entry['version']})  ")
-    lines.append(f"📋 **Histórico completo:** [CHANGELOG.md]({REPO_URL}/blob/main/CHANGELOG.md)")
+    lines.append(f"📋 **Full changelog:** [CHANGELOG.md]({REPO_URL}/blob/main/CHANGELOG.md)"
+                 f" · **Histórico completo:** [CHANGELOG.pt-BR.md]"
+                 f"({REPO_URL}/blob/main/CHANGELOG.pt-BR.md)")
     return "\n".join(lines) + "\n"
 
 
 def title(entry):
     beta = "-beta" in entry["version"]
     icon, kind = ("🧪", "Beta") if beta else ("🩹", "Patch")
-    return f"{icon} v{entry['version']} · {kind} · {entry['date']:%d/%m/%Y}"
+    return f"{icon} v{entry['version']} · {kind} · {entry['date']:%Y-%m-%d}"
 
 
 def build_apk(tag):
@@ -114,7 +164,7 @@ def build_apk(tag):
 
 def main():
     head = run("git", "rev-parse", "HEAD").stdout.strip()
-    entries = parse_changelog()
+    entries = load_versions()
     previous = None
     for entry in entries:
         tag = f"v{entry['version']}"
