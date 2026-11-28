@@ -1,12 +1,14 @@
 name: 🚀 Releases
 
-# Cada versão nova do CHANGELOG.md vira uma tag e uma Release no GitHub:
+# Cada versão nova do CHANGELOG.md vira uma tag e uma Release no GitHub,
+# com as notas em inglês e, logo abaixo, em português (CHANGELOG.pt-BR.md):
 # 🧪 betas como pré-release e 🩹 patches como versão estável, com a data no título.
 on:
   push:
     branches: [main]
     paths:
       - CHANGELOG.md
+      - CHANGELOG.pt-BR.md
       - .github/scripts/publish_releases.py
       - .github/workflows/releases.yml
   workflow_dispatch:

@@ -1,109 +1,116 @@
 <div align="center">
 
-<img src="app/src/main/res/drawable-nodpi/logo_m.png" alt="Logo do app" width="96">
+<a href="README.md"><img src="https://img.shields.io/badge/lang-English-0A66C2?style=for-the-badge" alt="English (current language)"></a>
+<a href="README.pt-BR.md"><img src="https://img.shields.io/badge/idioma-Portugu%C3%AAs-6E7781?style=for-the-badge" alt="Ler em português"></a>
+
+<br><br>
+
+<img src="app/src/main/res/drawable-nodpi/logo_m.png" alt="App logo" width="96">
 
 # Clínica Estética
 
-**App de gestão para clínicas de estética, feito para rodar no tablet da clínica**
+**Management app for aesthetic clinics, built to run on the clinic's tablet**
 
-Sem servidor, sem mensalidade: todos os dados ficam no próprio aparelho. A internet só é usada para conferir CNPJ na Receita.
+No server, no subscription: all data stays on the device itself. The internet is only used to look up company tax IDs (CNPJ) with the Brazilian Federal Revenue.
 
-[![Última versão estável](https://img.shields.io/github/v/release/vt-santos/clinica-estetica-android?label=patch%20est%C3%A1vel&logo=github&color=2E7D32)](https://github.com/vt-santos/clinica-estetica-android/releases/latest)
-[![Última beta](https://img.shields.io/github/v/release/vt-santos/clinica-estetica-android?include_prereleases&label=beta&logo=github&color=8E44AD)](https://github.com/vt-santos/clinica-estetica-android/releases)
-[![Testes](https://img.shields.io/github/actions/workflow/status/vt-santos/clinica-estetica-android/testes.yml?branch=main&label=testes&logo=githubactions&logoColor=white)](https://github.com/vt-santos/clinica-estetica-android/actions/workflows/testes.yml)
+[![Latest stable patch](https://img.shields.io/github/v/release/vt-santos/clinica-estetica-android?label=stable%20patch&logo=github&color=2E7D32)](https://github.com/vt-santos/clinica-estetica-android/releases/latest)
+[![Latest beta](https://img.shields.io/github/v/release/vt-santos/clinica-estetica-android?include_prereleases&label=beta&logo=github&color=8E44AD)](https://github.com/vt-santos/clinica-estetica-android/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/vt-santos/clinica-estetica-android/testes.yml?branch=main&label=tests&logo=githubactions&logoColor=white)](https://github.com/vt-santos/clinica-estetica-android/actions/workflows/testes.yml)
 
 ![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 ![Room](https://img.shields.io/badge/Room-SQLite-003B57?logo=sqlite&logoColor=white)
-![Dados no tablet](https://img.shields.io/badge/dados-s%C3%B3%20no%20tablet-333333)
+![Data on the tablet](https://img.shields.io/badge/data-tablet%20only-333333)
 
-[Funcionalidades](#-funcionalidades) · [Versões](#-versões) · [Tecnologias](#-tecnologias) · [Como gerar o APK](#-como-gerar-o-apk)
+[Features](#-features) · [Releases](#-releases) · [Tech stack](#-tech-stack) · [Building the APK](#-building-the-apk)
 
 </div>
 
 ---
 
-## ✨ Funcionalidades
+## ✨ Features
 
 | | |
 | :-- | :-- |
-| 👩 **Pacientes** | Cadastro com a Ficha de Anamnese Facial completa e histórico de cada paciente. |
-| 🪪 **CPF ou CNPJ** | Campo com máscara automática. Confere os dígitos na hora, avisa se o número já está em outra ficha e consulta o CNPJ na Receita Federal (razão social e situação). Aceita o CNPJ alfanumérico novo. |
-| 🩺 **Anamnese organizada** | Perguntas agrupadas por assunto (condições de saúde, medicamentos, saúde da mulher, hábitos, pele). O campo "Qual?" só abre quando a resposta é **Sim**. |
-| 🔍 **Avaliação da pele** | Registro de manchas, lesões, hidratação, oleosidade e espessura. |
-| 💆 **Sessões de tratamento** | Protocolos, produtos e equipamentos usados em cada sessão. |
-| 📅 **Agenda** | Agendamentos com lembretes por notificação, que continuam valendo depois que o tablet reinicia. |
-| 🔁 **Aviso de retorno** | 28 dias depois da consulta, o app lembra de chamar a cliente pelo WhatsApp. |
-| 💰 **Pagamentos** | A consulta só é concluída quando o pagamento é registrado. |
-| ✍️ **Termo de consentimento** | Assinatura digital na tela, criptografada junto com o termo. Se a ficha mudar, o app pede uma nova assinatura e mostra o que mudou. |
-| 👨‍👧 **Menores de idade** | Verificação de idade e termo assinado pelo responsável legal. |
-| 🛡️ **LGPD e políticas** | Consentimento específico para dados de saúde, aviso de privacidade, termos de uso, política de reembolso, exportação dos dados da paciente e tela Sobre. Veja [docs/CONFORMIDADE.md](docs/CONFORMIDADE.md). |
-| ♿ **Acessibilidade** | Contraste WCAG AA, descrições para o TalkBack e uso completo por teclado físico. |
+| 👩 **Patients** | Registration with the complete Facial Anamnesis Form and each patient's history. |
+| 🪪 **CPF or CNPJ** | Brazilian tax ID field with automatic formatting. Checks the digits instantly, warns if the number is already on another record and looks up the CNPJ with the Federal Revenue (legal name and status). Supports the new alphanumeric CNPJ. |
+| 🩺 **Organized anamnesis** | Questions grouped by topic (health conditions, medication, women's health, habits, skin). The "Which?" field only opens when the answer is **Yes**. |
+| 🔍 **Skin assessment** | Records of spots, lesions, hydration, oiliness and thickness. |
+| 💆 **Treatment sessions** | Protocols, products and equipment used in each session. |
+| 📅 **Schedule** | Appointments with notification reminders that keep working after the tablet restarts. |
+| 🔁 **Follow-up reminder** | 28 days after the appointment, the app reminds you to message the client on WhatsApp. |
+| 💰 **Payments** | An appointment is only completed once the payment is recorded. |
+| ✍️ **Consent form** | Digital signature on the screen, encrypted together with the form. If the record changes, the app asks for a new signature and shows what changed. |
+| 👨‍👧 **Minors** | Age check and consent form signed by the legal guardian. |
+| 🛡️ **LGPD and policies** | Specific consent for health data (Brazil's data protection law), privacy notice, terms of use, refund policy, patient data export and an About screen. See [docs/CONFORMIDADE.md](docs/CONFORMIDADE.md) (in Portuguese). |
+| ♿ **Accessibility** | WCAG AA contrast, TalkBack descriptions and full physical keyboard support. |
 
-> 🔒 Projeto feito para uma cliente real. O repositório tem só o código, sem nenhum dado de pacientes.
+> 🔒 Built for a real client. The repository contains only the code, with no patient data at all.
+>
+> 🇧🇷 The app itself is in Brazilian Portuguese, the language of the clinic.
 
-## 📦 Versões
+## 📦 Releases
 
-As versões ficam na página de [**Releases**](https://github.com/vt-santos/clinica-estetica-android/releases), separadas em dois tipos:
+Versions are published on the [**Releases**](https://github.com/vt-santos/clinica-estetica-android/releases) page, split into two kinds:
 
-| Tipo | Exemplo | O que significa |
+| Kind | Example | What it means |
 | :-- | :-- | :-- |
-| 🧪 **Beta** | `v0.7.0-beta.1` | Funções novas, ainda em teste no tablet da clínica. Aparece como *Pre-release*. |
-| 🩹 **Patch** | `v0.2.2` | Correções e ajustes pequenos, sem função nova. Aparece como versão estável. |
+| 🧪 **Beta** | `v0.7.0-beta.1` | New features, still being tested on the clinic's tablet. Shown as a *Pre-release*. |
+| 🩹 **Patch** | `v0.2.2` | Small fixes and tweaks, no new features. Shown as a stable release. |
 
-Cada release traz a data de lançamento no título, as notas da versão e, nas versões novas, o **APK de teste** para instalar no tablet. O histórico completo está no [**CHANGELOG.md**](CHANGELOG.md).
+Each release has its date in the title, the release notes in English and Portuguese (open **🇧🇷 Ler em português**) and, for recent versions, the **test APK** to install on the tablet. The full history is in the [**CHANGELOG.md**](CHANGELOG.md) ([Portuguese](CHANGELOG.pt-BR.md)).
 
-| Versão | Tipo | Data | Destaque |
+| Version | Kind | Date | Highlight |
 | :-- | :-- | :-- | :-- |
-| [v0.7.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.7.0-beta.1) | 🧪 Beta | 27/11/2026 | Filtro do mês na Agenda com resumo de pagamentos |
-| [v0.6.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.6.0-beta.1) | 🧪 Beta | 27/11/2026 | Campo CPF/CNPJ com verificação automática |
-| [v0.5.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.5.0-beta.1) | 🧪 Beta | 27/11/2026 | LGPD, políticas e acessibilidade |
-| [v0.4.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.4.0-beta.1) | 🧪 Beta | 27/11/2026 | Pergunta de hipertensão e anamnese agrupada |
-| [v0.3.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.3.0-beta.1) | 🧪 Beta | 20/11/2026 | Aviso de retorno e pagamento ao concluir |
-| [v0.2.2](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.2.2) | 🩹 Patch | 20/11/2026 | Ícone novo com o "M" do logo |
-| [v0.2.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.2.1) | 🩹 Patch | 20/11/2026 | Botões OK/Cancelar visíveis e tema novo |
-| [v0.2.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.2.0-beta.1) | 🧪 Beta | 20/11/2026 | Termo criptografado e verificação de idade |
-| [v0.1.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.1.0-beta.1) | 🧪 Beta | 18/11/2026 | Primeira versão |
+| [v0.7.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.7.0-beta.1) | 🧪 Beta | 2026-11-27 | Monthly filter in the Schedule with a payment summary |
+| [v0.6.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.6.0-beta.1) | 🧪 Beta | 2026-11-27 | CPF/CNPJ field with automatic validation |
+| [v0.5.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.5.0-beta.1) | 🧪 Beta | 2026-11-27 | LGPD, policies and accessibility |
+| [v0.4.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.4.0-beta.1) | 🧪 Beta | 2026-11-27 | Hypertension question and grouped anamnesis |
+| [v0.3.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.3.0-beta.1) | 🧪 Beta | 2026-11-20 | Follow-up reminder and payment on completion |
+| [v0.2.2](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.2.2) | 🩹 Patch | 2026-11-20 | New icon with the "M" from the logo |
+| [v0.2.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.2.1) | 🩹 Patch | 2026-11-20 | Visible OK/Cancel buttons and new theme |
+| [v0.2.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.2.0-beta.1) | 🧪 Beta | 2026-11-20 | Encrypted consent form and age check |
+| [v0.1.0-beta.1](https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.1.0-beta.1) | 🧪 Beta | 2026-11-18 | First version |
 
-## 🧰 Tecnologias
+## 🧰 Tech stack
 
-- **Java 17** e Android SDK (minSdk 26, targetSdk 36)
-- **Room** (SQLite) para o banco de dados local
-- **Material Components** para a interface
-- **AES-256-GCM** com chave no Android Keystore para o termo e a assinatura
-- **JUnit** e **Robolectric** para os testes do fluxo principal, rodando no GitHub Actions
+- **Java 17** and the Android SDK (minSdk 26, targetSdk 36)
+- **Room** (SQLite) for the local database
+- **Material Components** for the interface
+- **AES-256-GCM** with the key in the Android Keystore for the consent form and signature
+- **JUnit** and **Robolectric** for tests of the main flow, running on GitHub Actions
 
-## 🗂️ Estrutura
+## 🗂️ Project structure
 
 ```
 app/src/main/java/br/com/clinicaestetica/
-├── data/       entidades, DAO, banco Room e catálogo das fichas
-├── reminder/   agendamento e disparo dos lembretes
-└── ui/         telas (activities e fragments)
-app/src/test/   testes com Robolectric
-.github/        testes automáticos e publicação das releases
+├── data/       entities, DAOs, Room database and form catalog
+├── reminder/   scheduling and firing of reminders
+└── ui/         screens (activities and fragments)
+app/src/test/   Robolectric tests
+.github/        automated tests and release publishing
 ```
 
-## 📱 Como gerar o APK
+## 📱 Building the APK
 
-Com o JDK 21 e o Android SDK instalados, no Windows:
+With JDK 21 and the Android SDK installed, on Windows:
 
 ```powershell
 .\gerar-apk.ps1
 ```
 
-O APK de teste fica em `dist\ClinicaEstetica-debug.apk`. Para rodar os testes:
+The test APK is saved to `dist\ClinicaEstetica-debug.apk`. To run the tests:
 
 ```powershell
 .\gradlew.bat testDebugUnitTest
 ```
 
-## 🚀 Como publicar uma versão
+## 🚀 Publishing a version
 
-1. Adicione a versão nova no topo do [CHANGELOG.md](CHANGELOG.md) (`-beta.N` para beta, sem sufixo para patch).
-2. Atualize `versionName` e `versionCode` em `app/build.gradle`.
-3. Faça o merge no `main`. O GitHub Actions cria a tag, a release e anexa o APK.
+1. Add the new version at the top of [CHANGELOG.md](CHANGELOG.md) in English, and the same version at the top of [CHANGELOG.pt-BR.md](CHANGELOG.pt-BR.md) in Portuguese (`-beta.N` for a beta, no suffix for a patch).
+2. Update `versionName` and `versionCode` in `app/build.gradle`.
+3. Merge into `main`. GitHub Actions creates the tag and the bilingual release (English first, Portuguese below) and attaches the APK.
 
-## 👤 Autor
+## 👤 Author
 
 **Victor Santos** · [LinkedIn](https://www.linkedin.com/in/victor-santos-572a88347) · [GitHub](https://github.com/vt-santos)
