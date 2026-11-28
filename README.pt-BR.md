@@ -112,3 +112,13 @@ O APK de teste fica em `dist\ClinicaEstetica-debug.apk`. Para rodar os testes:
 ## 👤 Autor
 
 **Victor Santos** · [LinkedIn](https://www.linkedin.com/in/victor-santos-572a88347) · [GitHub](https://github.com/vt-santos)
+
+<br>
+
+<div align="center">
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Brazil.svg/1280px-Flag_of_Brazil.svg.png" alt="Bandeira do Brasil" width="100%">
+
+### 💚💛 Feito no Brasil 💛💚
+
+</div>
