@@ -28,6 +28,15 @@ A marcação de commit abaixo do título (comentário HTML "commit: abc1234"), q
 fica só no CHANGELOG.md.
 -->
 
+## [0.7.1] - 2026-12-05
+
+### 🔧 Mudanças
+- O APK de cada release agora é uma **versão de produção assinada com a chave oficial do app**, a mesma do tablet da clínica. As atualizações instalam por cima da versão anterior sem perder dados, e o Android mostra menos avisos de segurança.
+
+### 🐛 Correções
+- Em celulares e telas estreitas, o nome de cada campo agora aparece em cima do valor. Antes, o valor ficava espremido numa coluna fina, com uma letra por linha.
+
+
 ## [0.7.0-beta.1] - 2026-11-27
 
 ### ✨ Novidades
@@ -133,6 +142,7 @@ fica só no CHANGELOG.md.
 - Registro de pagamentos.
 - Termo de consentimento com **assinatura digital** feita na tela.
 
+[0.7.1]: https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.7.1
 [0.7.0-beta.1]: https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.7.0-beta.1
 [0.6.0-beta.1]: https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.6.0-beta.1
 [0.5.0-beta.1]: https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.5.0-beta.1

@@ -168,16 +168,21 @@ final class Ui {
     }
 
     /** Linha "rótulo  valor" do prontuário: rótulo em cinza à esquerda, valor à direita. */
-    static void info(ViewGroup parent, String label, String value) {
+        static void info(ViewGroup parent, String label, String value) {
         Context context = parent.getContext();
+        // Em tela estreita (celular) o rótulo fica em cima do valor; no tablet, ao lado.
+        boolean wide = context.getResources().getConfiguration().screenWidthDp >= 600;
         LinearLayout line = new LinearLayout(context);
-        line.setOrientation(LinearLayout.HORIZONTAL);
+        line.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         TextView labelView = muted(line, label);
-        labelView.setLayoutParams(new LinearLayout.LayoutParams(dp(context, 200),
+        labelView.setLayoutParams(new LinearLayout.LayoutParams(
+                wide ? dp(context, 200) : ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         TextView valueView = text(line, value, 15);
-        valueView.setLayoutParams(new LinearLayout.LayoutParams(0,
-                ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        valueView.setLayoutParams(wide
+                ? new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1)
+                : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         params.bottomMargin = dp(context, 10);

@@ -28,6 +28,15 @@ version was written later (in another version's commit), point to the right comm
 commit marker (an HTML comment "commit: abc1234") right below the heading.
 -->
 
+## [0.7.1] - 2026-12-05
+
+### 🔧 Changed
+- The APK attached to each release is now a **release build signed with the app's official key**, the same one used on the clinic's tablet. Updates install over the previous version without losing data, and Android shows fewer security warnings.
+
+### 🐛 Fixed
+- On phones and other narrow screens, labels now appear above their values. Before, values were squeezed into a thin column, one letter per line.
+
+
 ## [0.7.0-beta.1] - 2026-11-27
 
 ### ✨ New
@@ -140,6 +149,7 @@ commit marker (an HTML comment "commit: abc1234") right below the heading.
 - Payment records.
 - Consent form with a **digital signature** made on the screen.
 
+[0.7.1]: https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.7.1
 [0.7.0-beta.1]: https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.7.0-beta.1
 [0.6.0-beta.1]: https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.6.0-beta.1
 [0.5.0-beta.1]: https://github.com/vt-santos/clinica-estetica-android/releases/tag/v0.5.0-beta.1

@@ -2,6 +2,16 @@ plugins {
     id 'com.android.application'
 }
 
+// Chave de assinatura: fica fora do projeto. No PC vem do keystore.properties
+// (que não vai para o Git); no GitHub, dos segredos do repositório.
+def signing = new Properties()
+def signingFile = rootProject.file('keystore.properties')
+if (signingFile.exists()) {
+    signingFile.withInputStream { signing.load(it) }
+}
+def keyPath = signing.getProperty('storeFile') ?: System.getenv('CLINICA_KEYSTORE')
+def keySecret = signing.getProperty('password') ?: System.getenv('CLINICA_KEYSTORE_PASSWORD')
+
 android {
     namespace 'br.com.clinicaestetica'
     compileSdk 36
@@ -10,10 +20,28 @@ android {
         applicationId 'br.com.clinicaestetica'
         minSdk 26
         targetSdk 36
-        versionCode 9
+        versionCode 10
         // Mesma versão da última entrada do CHANGELOG.md.
-        versionName '0.7.0-beta.1'
+        versionName '0.7.1'
     }
+
+signingConfigs {
+    release {
+        if (keyPath && keySecret) {
+            storeFile = file(keyPath)
+            storePassword = keySecret
+            keyAlias = 'androiddebugkey'
+            keyPassword = keySecret
+        }
+    }
+}
+
+buildTypes {
+    release {
+        signingConfig signingConfigs.release
+    }
+}
+
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
