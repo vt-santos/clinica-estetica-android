@@ -148,11 +148,11 @@ def title(entry):
 def build_apk(tag):
     """APK de teste da versão mais nova. Se algo falhar, as releases continuam valendo."""
     print(f"Gerando o APK de {tag}...")
-    if run("bash", "gradlew", "--no-daemon", "assembleDebug", capture=False,
+    if run("bash", "gradlew", "--no-daemon", "assembleRelease", capture=False,
            check=False).returncode != 0:
         print("::warning::Não foi possível gerar o APK; a release ficou sem ele.")
         return
-    apk = ROOT / "app/build/outputs/apk/debug/app-debug.apk"
+    apk = ROOT / "app/build/outputs/apk/release/app-release.apk"
     named = ROOT / f"ClinicaEstetica-{tag}.apk"
     named.write_bytes(apk.read_bytes())
     # O GitHub recusa emoji (caractere de 4 bytes) no rótulo do arquivo.
