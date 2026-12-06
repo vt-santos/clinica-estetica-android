@@ -20,7 +20,6 @@ public class ConsentContent {
     public boolean privacyAccepted;
     /** Versão do Aviso de Privacidade que estava em vigor na assinatura. */
     public String privacyVersion;
-    public boolean photosAccepted;
     public String signerName;
     public String signerRole;
     public String signerCpf;
@@ -37,8 +36,7 @@ public class ConsentContent {
                     .put("privacyVersion", privacyVersion)
                     .put("signerName", signerName)
                     .put("signerRole", signerRole)
-                    .put("signerCpf", signerCpf)
-                    .put("photosAccepted", photosAccepted);
+                    .put("signerCpf", signerCpf);
             if (signaturePng != null) {
                 json.put("signaturePng", Base64.getEncoder().encodeToString(signaturePng));
             }
@@ -59,7 +57,6 @@ public class ConsentContent {
         content.signerName = json.optString("signerName");
         content.signerRole = json.optString("signerRole");
         content.signerCpf = json.optString("signerCpf");
-        content.photosAccepted = json.optBoolean("photosAccepted");
         String png = json.optString("signaturePng");
         content.signaturePng = png.isEmpty() ? null : Base64.getDecoder().decode(png);
         return content;

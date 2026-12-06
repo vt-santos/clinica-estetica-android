@@ -71,7 +71,6 @@ public class PatientFormActivity extends ScreenActivity {
     private TextView signatureLabel;
     private MaterialCheckBox accepted;
     private MaterialCheckBox privacyAccepted;
-    private MaterialCheckBox photosAccepted;
     private TextInputEditText place;
     private SignatureView signature;
 
@@ -207,7 +206,6 @@ public class PatientFormActivity extends ScreenActivity {
         privacyAccepted.setText("Autorizo o tratamento dos dados pessoais e de saúde desta ficha, "
                 + "conforme o Aviso de Privacidade");
         signing.addView(privacyAccepted);
-        
         place = Ui.field(signing, "Local", patient.city);
 
         signatureLabel = Ui.text(signing, "", 15);
